@@ -16,3 +16,4 @@
 .tile .picture{display:grid;place-items:center;height:100%;font:40px/1 "Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif;pointer-events:none}
 @media(max-width:420px){.audio-row>span{min-width:56px}.segmented button{padding:6px 8px;font-size:13px}}
 @media(orientation:landscape) and (max-height:500px){#ios-edge{display:none!important}.ios-standalone #app,#app{padding-top:env(safe-area-inset-top,0px)!important}}
+.update-banner{position:fixed;left:50%;top:calc(env(safe-area-inset-top,0px) + 66px);transform:translateX(-50%);z-index:9;min-height:44px;padding:10px 20px;border-radius:22px;background:#f5e3b0;color:#2e4a3b;border:1px solid #e0c57f;box-shadow:0 6px 22px #10291d66;font-size:15px;white-space:nowrap;animation:nudge 2.4s ease-in-out 3}.update-banner[hidden]{display:none}.update-banner b{font-weight:700}@keyframes nudge{0%,100%{transform:translateX(-50%)}50%{transform:translate(-50%,3px)}}.reduce-motion .update-banner{animation:none}

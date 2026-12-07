@@ -14,8 +14,12 @@ const classic=layouts.filter(l=>!l.id.includes('-little-')&&!l.id.startsWith('ga
 // Levels 1–16 are the hand-designed opening boards in order; the bands continue from there.
 const openings=layouts.filter(l=>l.id.startsWith('opening-')).sort((a,b)=>a.id.localeCompare(b.id));
 const BANDS=[
-  {from:17,to:30,pool:fit(60,90,3,6)},{from:31,to:60,pool:fit(60,96,3,5)},{from:61,to:100,pool:fit(76,120,3,6)},
-  {from:101,to:150,pool:fit(96,144,2,9,classic)}];
+  {from:17,to:30,pool:fit(64,96,3,6)},{from:31,to:60,pool:fit(76,112,3,6)},{from:61,to:100,pool:fit(96,136,3,9)},
+  {from:101,to:150,pool:fit(112,144,2,9,classic)}];
+// Deal difficulty (see HARDNESS in src/engine.js): how many symbols repeat and how hard the repeats trap
+// each other. Levels 1–2 teach the rules with no wrong moves; from there every band adds decisions.
+// After 150 the sixth-level breathers drop back to a gentler deal.
+const dealDifficulty=id=>id<=2?1:id<=8?2:id<=16?3:id<=40?4:id<=80?5:id<=150?6:id%6===0?4:7;
 // One board per level from evenly spaced complexity buckets, chosen within the bucket by seed.
 function bandPick(band,id) {
   if(!band.picks) {
@@ -41,7 +45,7 @@ for(let id=1;id<=COUNT;id++) {
     if(layout.id===lastLayout&&cycle.length) {cycle.unshift(layout); layout=cycle.pop();}
   }
   lastLayout=layout.id;
-  const difficulty=layout.tileCount<=60&&layout.layers<=2?1:layout.complexity<=21?2:3;
+  const difficulty=dealDifficulty(id);
   let seed=(0x4c534d4a+Math.imul(id,0x9e3779b1))>>>0,deal,key;
   for(let attempt=0;attempt<100;attempt++,seed=(seed+1)>>>0) {
     try { deal=generateDeal(layout,seed,difficulty); } catch {continue;}

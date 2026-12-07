@@ -2,7 +2,7 @@
   "format": 1,
   "appId": "ls-majong",
   "version": "1.0.0",
-  "buildId": "1.0.0-5d44b7fb8a46d572",
+  "buildId": "1.0.0-c89e42695eb492c4",
   "core": [
     {
       "path": "/assets/garden-portrait.svg",
@@ -271,7 +271,7 @@
     },
     {
       "path": "/build-info.json",
-      "sha256": "6a73ccbdfab712db03b12df2388f780271cfa2e6956abb319ccbfcda14f6aa1d",
+      "sha256": "1d9fafbf0d48a6222da87ee21eb1800ea92991b6130c9f934a1494f7f4731d90",
       "bytes": 87
     },
     {
@@ -286,13 +286,13 @@
     },
     {
       "path": "/data/levels.json",
-      "sha256": "57611e6244bfb5e20c1f1de05fc96a8535f96026d0790dbb1f6286f0c62c6a4b",
-      "bytes": 5583216
+      "sha256": "0fb694e3baad0741f5350185056935199d590c09bdd3f693f7e86a50c371287b",
+      "bytes": 5591228
     },
     {
       "path": "/data/validation-report.json",
-      "sha256": "5c9de18c3a2d82ec161a93447c724f0ab8f41f35dbdd609af9146026f2ecdca0",
-      "bytes": 6785
+      "sha256": "c8de89aae22c200d595a8143d771c7996d1185fb4768798db3f1fa200ecfdfe3",
+      "bytes": 6788
     },
     {
       "path": "/icons/apple-touch-icon.png",
@@ -321,8 +321,8 @@
     },
     {
       "path": "/",
-      "sha256": "54dacc07471ebffcd55cf1fe086450b1503e63418922ce94e605f04676f27105",
-      "bytes": 3399
+      "sha256": "99153cbd7d8efe60a04f4741c65ac2bf82464ed8a6f82e0f468af837a70560bb",
+      "bytes": 3518
     },
     {
       "path": "/manifest.webmanifest",
@@ -331,13 +331,13 @@
     },
     {
       "path": "/src/app.js",
-      "sha256": "f432bcb18a8616e5fc73c0382ed887be5f5a94fa4b4a8408c56938425004eb79",
-      "bytes": 29243
+      "sha256": "023b422600036ba78b174fadc50f9e57a5780cc439a04760293b04a75d0fcddd",
+      "bytes": 29762
     },
     {
       "path": "/src/engine.js",
-      "sha256": "1044e2cc5b4b9777c34ad794cdf4384def3c465ce66129210504f59878b783db",
-      "bytes": 9977
+      "sha256": "0f7a9469eb4fbeff6e24d2e1b11629e67c647e8ac7ca6fcb512be9be6626ceed",
+      "bytes": 12395
     },
     {
       "path": "/src/interaction.js",
@@ -356,8 +356,8 @@
     },
     {
       "path": "/styles/game.css",
-      "sha256": "507b041f22b78238bcde0c040ca4c319979bbab5fbcf124666f6609171b2f8e8",
-      "bytes": 13736
+      "sha256": "f1ee64734652aab1006d14f1887e7dc50bd4d311e34945482f8eb3a9d86abfd0",
+      "bytes": 14272
     }
   ],
   "media": []

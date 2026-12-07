@@ -116,25 +116,55 @@ export function proveGeometry(layout, seed = 1, activeIndices = null, attempts =
   }
   return null;
 }
-function facePairs(count, random, difficulty) {
-  let bag = [];
-  const symbols = shuffleArray(Array.from({ length: 34 }, (_, i) => i), random);
-  if (count >= 68 && count <= 72) {
-    // A traditional deck: four of each standard, four flowers, four seasons.
-    bag = symbols.flatMap(i => [[i, i], [i, i]]);
-    bag.push(...[[34, 35], [36, 37], [38, 39], [40, 41]].slice(0, count - 68));
-  } else {
-    const variety = Math.min(34, difficulty <= 1 ? Math.ceil(count / 2) : count);
-    for (let p = 0; p < count; p++) { const i = symbols[p % variety]; bag.push([i, i]); }
+// How a difficulty level shapes a deal: the share of symbols that appear four times instead of twice
+// (repeats are what make a choice matter), and how strongly matching pairs are placed to trap each other.
+const HARDNESS = [[0, 0], [0, 0], [0.3, 0], [0.5, 0.35], [0.7, 0.55], [0.85, 0.7], [1, 0.8], [1, 0.9], [1, 1], [1, 1], [1, 1]];
+// Symbol groups: 34 standard faces, then flowers and seasons (any flower matches any flower).
+const groupPair = (g, n) => g < 34 ? [g, g] : g === 34 ? [[34, 35], [36, 37]][n % 2] : [[38, 39], [40, 41]][n % 2];
+function assignFaces(layout, sequence, random, difficulty) {
+  const pairs = sequence.length, [share, trap] = HARDNESS[Math.max(1, Math.min(10, difficulty | 0))];
+  const blockers = blockersFor(layout), freeAt = new Map(), present = new Set(layout.map((_, i) => i));
+  // Replay the proof to learn when each tile first becomes free: a tile of a later pair that is free
+  // early is a decoy for an earlier pair of the same symbol.
+  const note = step => { for (const i of present) if (!freeAt.has(i)) {
+    const b = blockers[i];
+    if (!b.above.some(j => present.has(j)) && (!b.left.some(j => present.has(j)) || !b.right.some(j => present.has(j)))) freeAt.set(i, step);
+  } };
+  sequence.forEach(([a, b], step) => { note(step); present.delete(a); present.delete(b); });
+  const touches = (a, b) => { const x = blockers[a]; return x.above.includes(b) || x.left.includes(b) || x.right.includes(b); };
+  const order = shuffleArray(sequence.map((_, i) => i), random), partner = Array(pairs).fill(-1);
+  let quads = Math.round(pairs / 2 * share);
+  if (pairs - quads > 36) quads = Math.min(Math.floor(pairs / 2), pairs - 36);
+  for (const i of order) {
+    if (quads <= 0) break;
+    if (partner[i] >= 0) continue;
+    let best = -1, bestScore = -Infinity;
+    for (let j = 0; j < pairs; j++) {
+      if (j === i || partner[j] >= 0) continue;
+      const [early, late] = i < j ? [i, j] : [j, i];
+      // A trap: two tiles of the same symbol blocking each other, which strands them if the wrong
+      // two are matched first. A decoy: a later pair's tile already free while the earlier pair is live.
+      const trapped = sequence[i].some(a => sequence[j].some(b => touches(a, b) || touches(b, a)));
+      const decoy = sequence[late].some(t => freeAt.get(t) <= early);
+      const score = trap * ((trapped ? 3 : 0) + (decoy ? 2 : 0) + Math.abs(i - j) / pairs) + random() * (1.2 - trap);
+      if (score > bestScore) { bestScore = score; best = j; }
+    }
+    if (best < 0) break;
+    partner[i] = best; partner[best] = i; quads--;
   }
-  return shuffleArray(bag, random);
+  const groups = [];
+  for (let i = 0; i < pairs; i++) if (partner[i] < 0 || partner[i] > i) groups.push(partner[i] < 0 ? [i] : [i, partner[i]]);
+  const symbols = shuffleArray(Array.from({ length: 36 }, (_, i) => i), random), bag = Array(pairs), uses = new Map();
+  groups.forEach((group, k) => { const g = symbols[k % 36];
+    for (const p of group) { const n = uses.get(g) ?? 0; uses.set(g, n + 1); bag[p] = groupPair(g, n); } });
+  return bag;
 }
 export function generateDeal(layoutOrObject, seed, difficulty = 1) {
   const layout = layoutOrObject.positions ?? layoutOrObject;
   if (!layout.length || layout.length % 2 || layout.length > 288) throw new Error('Layout must contain an even 2–288 tiles');
   const sequence = proveGeometry(layout, seed) ?? proveGeometry(layout, 42);
   if (!sequence) throw new Error('Layout has no proven removal sequence');
-  const bag = facePairs(sequence.length, seededRandom((Number(seed) ^ 0x9e3779b9) >>> 0), difficulty);
+  const bag = assignFaces(layout, sequence, seededRandom((Number(seed) ^ 0x9e3779b9) >>> 0), difficulty);
   const faces = Array(layout.length);
   sequence.forEach(([a, b], i) => { faces[a] = bag[i][0]; faces[b] = bag[i][1]; });
   return { faces, solution: sequence };

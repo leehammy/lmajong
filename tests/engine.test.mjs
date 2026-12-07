@@ -68,7 +68,7 @@ test('reshuffle preserves remaining face multiset and gives a complete winning c
 });
 test('an impossible remaining two-tile stack gets a free fresh solvable board',()=>{
   const layout={id:'stack-case',positions:[{x:0,y:0,z:0},{x:0,y:0,z:1},{x:4,y:0,z:0},{x:6,y:0,z:0}]};
-  const level={id:1,layoutId:layout.id,seed:18,difficulty:1,...generateDeal(layout,18,1)};
+  const level={id:1,layoutId:layout.id,seed:18,difficulty:8,...generateDeal(layout,18,8)};
   const game=createGame(level,layout);assert(matchPair(game,2,3));
   assert.equal(findHint(game.tiles),null);assert.deepEqual(reshuffle(game),{reset:true});
   assert.equal(remaining(game.tiles),4);assert.equal(game.history.length,0);replay(game);
@@ -87,4 +87,14 @@ test('invalid witnesses and odd/unprovable geometry are rejected',()=>{
   assert.equal(validateSolution(p,[0,0],[[0,1]]),false);
   const level=levels[0],layout=byId.get(level.layoutId);
   assert.equal(validateSolution(layout.positions,level.faces,[[0,0],...level.solution.slice(1)]),false);
+});
+test('deal difficulty controls repeated symbols and every deal stays solvable',()=>{
+  const layout=byId.get('opening-10'),groups=faces=>{const c=new Map();for(const f of faces){const k=FACES[f].suit==="flower"||FACES[f].suit==="season"?FACES[f].suit:f;c.set(k,(c.get(k)??0)+1);}return [...c.values()];};
+  for(const seed of [3,11,29]) {
+    const easy=generateDeal(layout,seed,1),hard=generateDeal(layout,seed,8);
+    assert(groups(easy.faces).every(n=>n===2),'Difficulty 1 never repeats a face');
+    assert(groups(hard.faces).filter(n=>n>=4).length>=Math.floor(layout.positions.length/4)-1,'Hard deals repeat almost every face');
+    for(const d of [easy,hard]) assert(validateSolution(layout.positions,d.faces,d.solution));
+  }
+  for(const level of levels) if(level.id>16&&level.id<=150) assert(level.difficulty>=4);
 });
