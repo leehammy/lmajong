@@ -1,0 +1,7 @@
+{
+  // Plain files only, with no Worker script, so no visit counts against Cloudflare's daily request allowance.
+  "$schema": "https://unpkg.com/wrangler/config-schema.json",
+  "name": "lmajong",
+  "compatibility_date": "2026-12-01",
+  "assets": { "directory": "./dist", "not_found_handling": "none" }
+}

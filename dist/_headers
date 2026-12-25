@@ -1,0 +1,17 @@
+# Cloudflare's copy of the headers in vercel.json. Keep the two the same.
+/sw.js
+  Cache-Control: no-store
+  Service-Worker-Allowed: /
+/build-info.json
+  Cache-Control: no-store
+/offline-manifest.json
+  Cache-Control: no-store
+/assets/*
+  Cache-Control: public, max-age=86400
+/icons/*
+  Cache-Control: public, max-age=86400
+/*
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: no-referrer
+  Permissions-Policy: camera=(), microphone=(), geolocation=()
+  Content-Security-Policy: default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'self'; frame-ancestors 'none'

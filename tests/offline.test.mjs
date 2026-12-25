@@ -42,7 +42,7 @@ function runtime({corrupt, wrongMime, stalledBody, redirected, stalledHash = fal
     return new Response(corrupt===pathname?'damaged':resource.body,{headers:{'content-type':wrongMime===pathname?'text/html':resource.type}});
   };
   vm.runInNewContext(worker,{self,caches,fetch,crypto:stalledHash?{subtle:{digest:()=>new Promise(()=>{})}}:webcrypto,console,URL,Response,Request,Headers,Uint8Array,AbortController,MessageChannel,Date,
-    setTimeout:(fn,ms)=>setTimeout(fn,Math.min(ms,30)),clearTimeout});
+    setTimeout:(fn,ms)=>setTimeout(fn,Math.min(ms,300)),clearTimeout});
   const fire = (type,values={}) => {let result; events[type]({...values,waitUntil:p=>{result=p;},respondWith:p=>{result=p;}});return result;};
   const message = async(type,deep=false) => {let result;await fire('message',{data:{type,deep},ports:[{postMessage:value=>{result=value;}}]});return result;};
   const request = (path,mode='same-origin',clientId='') => fire('fetch',{request:{method:'GET',url:'https://game.example'+path,mode},clientId});

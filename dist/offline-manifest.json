@@ -2,7 +2,7 @@
   "format": 1,
   "appId": "ls-majong",
   "version": "1.1.0",
-  "buildId": "1.1.0-354e4fdc1e8d5798",
+  "buildId": "1.1.0-563ada2906521285",
   "core": [
     {
       "path": "/assets/garden-portrait.svg",
@@ -631,7 +631,7 @@
     },
     {
       "path": "/build-info.json",
-      "sha256": "7cea88b084e491cd0b52cb0e0c653a4176d74cb2175b6975ab04a8b58effd4db",
+      "sha256": "9bf8d632c8f778405b91d321340fb7aa6efc3b5932c167536073e86a8ad53e30",
       "bytes": 87
     },
     {
@@ -666,7 +666,7 @@
     },
     {
       "path": "/",
-      "sha256": "388cc3252c9f0956dcec52c8fa51e98602256fb5fb90a65f1d45d4f4926a8896",
+      "sha256": "6b275f1d6c0eceb98154fbe4206060774d2d3deb5020206623601e63b083e92f",
       "bytes": 3556
     },
     {

@@ -39,7 +39,8 @@ let html = fs.readFileSync(path.join(dist, 'index.html'), 'utf8').replaceAll('__
 if (!/name=["']app-build["']/.test(html)) html = html.replace('</head>', `<meta name="app-build" content="${buildId}"><meta name="app-version" content="${version}">\n</head>`);
 fs.writeFileSync(path.join(dist, 'index.html'), html);
 fs.writeFileSync(path.join(dist, 'build-info.json'), JSON.stringify({ appId: 'ls-majong', version, buildId }, null, 2));
-const files = walk(dist).map(file => ({ path: path.basename(file) === 'index.html' && path.dirname(file) === dist ? '/' : '/' + path.relative(dist, file).split(path.sep).join('/'), sha256: sha(fs.readFileSync(file)), bytes: fs.statSync(file).size }));
+// _headers is Cloudflare's settings file. It is never served, so listing it would make the offline install fail.
+const files = walk(dist).filter(file => path.relative(dist, file) !== '_headers').map(file => ({ path: path.basename(file) === 'index.html' && path.dirname(file) === dist ? '/' : '/' + path.relative(dist, file).split(path.sep).join('/'), sha256: sha(fs.readFileSync(file)), bytes: fs.statSync(file).size }));
 for (const file of files) if (!/^\/[a-zA-Z0-9_.\/-]*$/.test(file.path) || file.path.includes('..')) throw Error(`Unsafe asset filename: ${file.path}`);
 const manifest = { format: 1, appId: 'ls-majong', version, buildId, core: files, media: [] };
 fs.writeFileSync(path.join(dist, 'offline-manifest.json'), JSON.stringify(manifest, null, 2));
