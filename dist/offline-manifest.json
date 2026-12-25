@@ -2,7 +2,7 @@
   "format": 1,
   "appId": "ls-majong",
   "version": "1.0.0",
-  "buildId": "1.0.0-ff6c53ba3189c6f5",
+  "buildId": "1.0.0-89efebd033bf9b8e",
   "core": [
     {
       "path": "/assets/garden-portrait.svg",
@@ -631,7 +631,7 @@
     },
     {
       "path": "/build-info.json",
-      "sha256": "6c30d8420ea94515927421dde16df78b28e6b4c6b77584c0b305b743e4222760",
+      "sha256": "939aef3de5fbbe0cb71c1ac21647d0ec13d57d1fbf6b58d54af3fbb8425daf3d",
       "bytes": 87
     },
     {
@@ -681,7 +681,7 @@
     },
     {
       "path": "/",
-      "sha256": "2f61f06f59a7fe440083ca4f6f0895b3d281e0f79a772eb7b6a694b61e86a800",
+      "sha256": "a06bc93ec247ab97f04ae7e87ab78eaf2eb9fa6088886b2eec2a5ca479e5f974",
       "bytes": 3556
     },
     {
@@ -691,8 +691,8 @@
     },
     {
       "path": "/src/app.js",
-      "sha256": "e43fa47178229ecc50e40010d6ed7c77ea45f7db9de2c5cba01e4a28bbea3582",
-      "bytes": 32821
+      "sha256": "14d3e54e960fed62f05398132206b4db4753f1555a0c87ae963dc353462e5a00",
+      "bytes": 34907
     },
     {
       "path": "/src/engine.js",
@@ -721,8 +721,8 @@
     },
     {
       "path": "/styles/game.css",
-      "sha256": "a1cd2bb16d9b83f82f872f780990ebe098be438af3ac529adf1529175458bc4e",
-      "bytes": 14914
+      "sha256": "ebe158ba2ec6882ba97f37d70823fb823eba71220de5ac685e6263636786ad04",
+      "bytes": 16261
     }
   ],
   "media": []
