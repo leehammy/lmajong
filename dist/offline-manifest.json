@@ -2,7 +2,7 @@
   "format": 1,
   "appId": "ls-majong",
   "version": "1.0.0",
-  "buildId": "1.0.0-89efebd033bf9b8e",
+  "buildId": "1.0.0-7208436a717a6a48",
   "core": [
     {
       "path": "/assets/garden-portrait.svg",
@@ -631,7 +631,7 @@
     },
     {
       "path": "/build-info.json",
-      "sha256": "939aef3de5fbbe0cb71c1ac21647d0ec13d57d1fbf6b58d54af3fbb8425daf3d",
+      "sha256": "86a91e3bed5c17107631c99d552b77534cdac1d1681979b254fc45b9a80eff1c",
       "bytes": 87
     },
     {
@@ -681,7 +681,7 @@
     },
     {
       "path": "/",
-      "sha256": "a06bc93ec247ab97f04ae7e87ab78eaf2eb9fa6088886b2eec2a5ca479e5f974",
+      "sha256": "2e1f15ead3f4aebb779a709b3983b285e8a8882aee45c5c90eb6f1b04aaaf461",
       "bytes": 3556
     },
     {
@@ -691,8 +691,8 @@
     },
     {
       "path": "/src/app.js",
-      "sha256": "14d3e54e960fed62f05398132206b4db4753f1555a0c87ae963dc353462e5a00",
-      "bytes": 34907
+      "sha256": "e38dc925db2d831b4dea86696ce9c6057e8c54a94c99296ac9eb2af3f515a012",
+      "bytes": 34942
     },
     {
       "path": "/src/engine.js",
@@ -711,8 +711,8 @@
     },
     {
       "path": "/src/storage.js",
-      "sha256": "5c110b4da282a22987074e1d0c5a4ced636d3e698d048de09d07288fd6c9cebe",
-      "bytes": 14191
+      "sha256": "458d6c6ac6fb060f433e843cc2bffd1518ef35c030258637d64c08816978bdba",
+      "bytes": 14192
     },
     {
       "path": "/src/tile-sets.js",

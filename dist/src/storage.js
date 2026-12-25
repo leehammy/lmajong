@@ -13,7 +13,7 @@ let recoveryPromise;
 export function defaultSave() {
   return { schema: 1, level: 1, unlocked: 1, coins: 0, completed: [],
     owned: ['mist', 'ivory', 'sage'], settings: { background: 'mist', tile: 'ivory', board: 'sage',
-      sound: true, showFree: true, reduceMotion: false, music: true, musicVolume: 50, soundVolume: 80, faces: 'pictures', facesChosen: true }, game: null };
+      sound: true, showFree: true, reduceMotion: false, music: true, musicVolume: 50, soundVolume: 80, faces: 'pictures', facesChosen: false }, game: null };
 }
 const integer = (v, min = 0, max = 10000000) => Number.isSafeInteger(v) && v >= min && v <= max;
 const name = v => typeof v === 'string' && /^[a-zA-Z0-9_-]{1,80}$/.test(v);
