@@ -96,7 +96,7 @@ test('deal difficulty controls repeated symbols and every deal stays solvable',(
     assert(groups(hard.faces).filter(n=>n>=4).length>=Math.floor(layout.positions.length/4)-1,'Hard deals repeat almost every face');
     for(const d of [easy,hard]) assert(validateSolution(layout.positions,d.faces,d.solution));
   }
-  for(const level of levels) if(level.id>16&&level.id<=150) assert(level.difficulty>=4);
+  for(const level of levels) if(level.id>14) assert(level.difficulty>=4);
 });
 test('every tile set has a picture for every face, shared only within flowers and seasons',async()=>{
   const {TILE_SETS}=await import('../src/tile-sets.js');

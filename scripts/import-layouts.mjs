@@ -121,6 +121,8 @@ for(const c of [...candidates]) {
   }
 }
 PICTURE_BOARDS.forEach(([name,rows],i)=>add(`picture-${String(i+1).padStart(2,'0')}`,name,picturePositions(rows),'L’s Majong picture boards (scripts/picture-boards.mjs)','GPL-3.0-only','L’s Majong contributors'));
+// How wide a tile is drawn on a 390 x 844 phone (see resizeBoard in src/app.js).
+const phoneTile=p=>{const x=p.map(t=>t.x*30-t.z*5),y=p.map(t=>t.y*40-t.z*6),w=Math.max(...x)-Math.min(...x)+80,h=Math.max(...y)-Math.min(...y)+104;return 60*Math.max(Math.min(354/w,578/h),Math.min(298/w,634/h));};
 const seen=new Map(), layouts=[], rejected=[];
 for(const c of candidates) {
   let p=normalize(c.positions);
@@ -131,9 +133,8 @@ for(const c of candidates) {
   const key=geometryKey(p);
   if(seen.has(key)) { const prior=seen.get(key); prior.alsoFrom??=[]; prior.alsoFrom.push({source:c.source,license:c.license,name:c.name}); continue; }
   if(!proveGeometry(p,42,null,48)) {rejected.push({id:c.id,reason:'no solution proof under myMahjong rules'});continue;}
-  // Favor landscape on the main iPad experience without distorting tile faces.
-  if(Math.max(...p.map(t=>t.x))<Math.max(...p.map(t=>t.y))*0.9) p=normalize(p.map(t=>({x:t.y,y:t.x,z:t.z})));
-  if(!proveGeometry(p,42,null,48)) {rejected.push({id:c.id,reason:'landscape orientation has no proof'});continue;}
+  // Phones are upright, so stand each board whichever way gives the bigger tile there. Pictures stay the way up they are drawn.
+  if(!c.id.startsWith('picture-')) {const turned=normalize(p.map(t=>({x:t.y,y:t.x,z:t.z})));if(phoneTile(turned)>phoneTile(p)*1.02&&proveGeometry(turned,42,null,48)) p=turned;}
   const present=new Set(p.map((_,i)=>i)),free=p.filter(t=>isFreeAmong(t,p,present)).length;
   const layout={...c,positions:p,geometryHash:createHash('sha256').update(key).digest('hex'),tileCount:p.length,layers:Math.max(...p.map(t=>t.z))+1,initialFree:free};
   layout.complexity=Number((p.length/12+(layout.layers-1)*4-free/8).toFixed(2));

@@ -1,5 +1,5 @@
 /** Nonblocking offline/update UI adapter. Render the game before calling this. */
-export const APP_VERSION = '1.1.0';
+export const APP_VERSION = '1.2.0';
 export function initOffline({ onStatus = () => {}, onUpdate = () => {}, beforeReload = () => true } = {}) {
   const buildId = document.querySelector('meta[name="app-build"]')?.content || 'development';
   const version = document.querySelector('meta[name="app-version"]')?.content || APP_VERSION;
@@ -46,6 +46,7 @@ export function initOffline({ onStatus = () => {}, onUpdate = () => {}, beforeRe
     return result;
   }
   async function checkUpdate({ manual = true } = {}) {
+    if (manual && !registration) await started; // tapped just after opening: wait for start-up rather than ignore it
     if (offer()) return { ok: true, waiting: true };
     if (busy || !registration) return { ok: false, reason: 'Offline features are still starting.' };
     if (unavailable()) {
@@ -121,7 +122,7 @@ export function initOffline({ onStatus = () => {}, onUpdate = () => {}, beforeRe
     document.addEventListener('visibilitychange', () => { if (!document.hidden) checkUpdate({ manual: false }); });
   }
   // The initial render and all save loading happen before any network probe.
-  setTimeout(start, 0);
+  const started = new Promise(resolve => setTimeout(() => start().then(resolve, resolve), 0));
   return { checkUpdate, applyUpdate, status, verify: () => status({ deep: true }), repair,
     saveEverything: repair, persist, isReady: () => ready, version, buildId,
     get registration() { return registration; } };

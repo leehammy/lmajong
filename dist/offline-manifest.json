@@ -1,8 +1,8 @@
 {
   "format": 1,
   "appId": "ls-majong",
-  "version": "1.1.0",
-  "buildId": "1.1.0-563ada2906521285",
+  "version": "1.2.0",
+  "buildId": "1.2.0-01cdfd52ac0ee4d5",
   "core": [
     {
       "path": "/assets/garden-portrait.svg",
@@ -380,6 +380,91 @@
       "bytes": 552
     },
     {
+      "path": "/assets/scenes/autumn.webp",
+      "sha256": "129fa10a5b6aa953a126ee415082cf028d80e09163e5e9925bf0dbeac5e7e25e",
+      "bytes": 22210
+    },
+    {
+      "path": "/assets/scenes/bonfire-night.webp",
+      "sha256": "ebf8fea28240f38c63d329c25b190396ad2640e0725aa344c1119c45639f934b",
+      "bytes": 13048
+    },
+    {
+      "path": "/assets/scenes/christmas.webp",
+      "sha256": "d123be96672bfb49bf0b604a3f637553fe35b90b7dd1a5cdf373d993f5194506",
+      "bytes": 34328
+    },
+    {
+      "path": "/assets/scenes/easter-st-georges.webp",
+      "sha256": "76076d877c6833233d314305cf53c6dd973dc06cdeb4ba3533ca96dc6b433338",
+      "bytes": 22956
+    },
+    {
+      "path": "/assets/scenes/easter.webp",
+      "sha256": "509a90a07bb61ef670ac5c25aa90d2c46d9610186e9875604a6f326e7e1ecf3f",
+      "bytes": 25360
+    },
+    {
+      "path": "/assets/scenes/halloween.webp",
+      "sha256": "bed40d314a0de2e19611f5ab5301ac9ba23d029e16e061aa1525738336b4b723",
+      "bytes": 26562
+    },
+    {
+      "path": "/assets/scenes/harvest-home.webp",
+      "sha256": "20068045fa1e24477f9dd41bf68b9c94d0cd09aafae6934230c253fdd6ad71ce",
+      "bytes": 31020
+    },
+    {
+      "path": "/assets/scenes/hogmanay.webp",
+      "sha256": "c86b7a652db091af55ad1493d906f68b8ee11acb0d635ec158d621263d5ca084",
+      "bytes": 15430
+    },
+    {
+      "path": "/assets/scenes/may-day.webp",
+      "sha256": "d6f996002a7398c9995032f50495ae74382d48b700911a72175d43f8071dc6df",
+      "bytes": 27490
+    },
+    {
+      "path": "/assets/scenes/midsummer.webp",
+      "sha256": "b5962e8c7f170fdb0e08129f8cc913cc38ece9cbd2b535201d967603dd76c379",
+      "bytes": 41454
+    },
+    {
+      "path": "/assets/scenes/pancake-day-spring.webp",
+      "sha256": "ee39badde6d56fd65c9b366b46a1e2d365b5345592455e33677cf84f997dabe6",
+      "bytes": 23890
+    },
+    {
+      "path": "/assets/scenes/pancake-day.webp",
+      "sha256": "5998d1f6343abd311d3f5ab7eb3e147726543f110085b14dd9336a61b01c5e28",
+      "bytes": 30212
+    },
+    {
+      "path": "/assets/scenes/spring.webp",
+      "sha256": "2deb4506d2dd48d339b2f394293c966bb3ac20383a70eb7a080c75689d2cc0c2",
+      "bytes": 20254
+    },
+    {
+      "path": "/assets/scenes/st-georges-day.webp",
+      "sha256": "09b1f04b2eb91ff689c43dd53ac0708221494c9fd81bbc83ea7e30d0f752290f",
+      "bytes": 15186
+    },
+    {
+      "path": "/assets/scenes/summer.webp",
+      "sha256": "be6eb93c196a34852f7f18985d2c48bf4150a6e0c509cad02a92486b05877429",
+      "bytes": 32326
+    },
+    {
+      "path": "/assets/scenes/winter.webp",
+      "sha256": "0a7ea91f671dd54661b797d858eba32f57dbf979bbc638969784d34cb37ce716",
+      "bytes": 24718
+    },
+    {
+      "path": "/assets/scenes/yorkshire-day.webp",
+      "sha256": "03b411265594b61b9f38a1934a7d15fdec283dded541b2985dfe0df59afcd25f",
+      "bytes": 40186
+    },
+    {
       "path": "/assets/sounds/match-1.m4a",
       "sha256": "e97f19bc15c0b8dc8291d2b3bd300ef127c57c78d439a1798252b3ae8f1622f8",
       "bytes": 8621
@@ -631,53 +716,63 @@
     },
     {
       "path": "/build-info.json",
-      "sha256": "9bf8d632c8f778405b91d321340fb7aa6efc3b5932c167536073e86a8ad53e30",
+      "sha256": "6731befdb203df3f92420678f1632b5697fbb83b39d975f4c4ded2d899cee984",
       "bytes": 87
     },
     {
       "path": "/data/library.json",
-      "sha256": "735bcd8c62a57cd14d1c7de1fa1fbec36a0addf45a8513d94ebe6fef6805cd8c",
-      "bytes": 428548
+      "sha256": "a1f140a5cbb9561e4cdd28a81a034f3db3dc120bae89b225a96fbdf445fefb88",
+      "bytes": 393621
     },
     {
       "path": "/icons/apple-touch-icon.png",
-      "sha256": "2b1d5bd99dc1a5125cc83b113d07bada1e8a1cca5b68207fa7a6e69657364860",
-      "bytes": 6643
+      "sha256": "af09d6a2474086b0ca124cc5851f025afa483520bde764ea445c026ac74e77d6",
+      "bytes": 44490
     },
     {
       "path": "/icons/icon-192.png",
-      "sha256": "abdf7fb24b992661379f1702b3da3ccfcbad73e9f7e085d05a5d7b5d3e7910ca",
-      "bytes": 7186
+      "sha256": "78271e3df087f6b108b20b97f90a13e9bb7a197f3b09e56053c3f4439e46d717",
+      "bytes": 49705
     },
     {
       "path": "/icons/icon-512.png",
-      "sha256": "9e052ce369d3706a8fa69b5ea186da97dbf5918f03488be7327d6cd48d45b57c",
-      "bytes": 26981
+      "sha256": "26dfcc1753f8e03c34403f75bf6145ae29d0f03818ee32d104c6f16fb4f33bfc",
+      "bytes": 264660
     },
     {
       "path": "/icons/icon-maskable-512.png",
-      "sha256": "89f702c8d5dfaa5442e72b3de3b875ed277635a27d291a39b060e472c8d26a80",
-      "bytes": 23369
+      "sha256": "0bea5c999637233893fa7d5fe9a71647baf7a0b6073b33c7e9a6a268bf159bd6",
+      "bytes": 271546
     },
     {
       "path": "/icons/icon.svg",
-      "sha256": "7b6dce05dcc91ccb6be3e4919a8700135dadeb60456d87228b5b71de100d7130",
-      "bytes": 778
+      "sha256": "46f8c923c549c8159163fa63c0946b27078a7f558265e73daec1af38c9d94e26",
+      "bytes": 17452
     },
     {
       "path": "/",
-      "sha256": "6b275f1d6c0eceb98154fbe4206060774d2d3deb5020206623601e63b083e92f",
-      "bytes": 3556
+      "sha256": "11d29a4c2740cbe8d62f1fa2953881a9ac83645b5d680ea0c860a5ec16c562ff",
+      "bytes": 3661
     },
     {
       "path": "/manifest.webmanifest",
-      "sha256": "d71250bea0ff95988831170939902ee441318a72d00c2286608c584342222918",
+      "sha256": "12ccb5fbbd3d9096309607dfcee21c976a09b137f55126c50cb82aba6516623b",
       "bytes": 629
     },
     {
       "path": "/src/app.js",
-      "sha256": "1719892ce638cc2312cb1dd60f67c0c3df4ac2ab87a62f4adaae20d712736917",
-      "bytes": 35723
+      "sha256": "a377a1ac2317f9b9f760b23a5834f621527d27adc999d1cbd6186c5a36bfb1f8",
+      "bytes": 39395
+    },
+    {
+      "path": "/src/calendar.js",
+      "sha256": "6863b69ba8058a54e932f8b5f93e179150e95bcc02ffe393e9132cd669e7c45a",
+      "bytes": 7631
+    },
+    {
+      "path": "/src/effects.js",
+      "sha256": "af2a852f08e31776e53a3a0fdb40beb1146c096c23f5ac15c70ee0bd5f108e7d",
+      "bytes": 7765
     },
     {
       "path": "/src/engine.js",
@@ -696,13 +791,13 @@
     },
     {
       "path": "/src/offline.js",
-      "sha256": "5194294ec698c4eaeb66c48cc7ddd1b00c2e3175c67de788466b7f712ef89c12",
-      "bytes": 8003
+      "sha256": "00bbcf3b90bdc0d990af96ea40a3c00d9e204e7b05f2d79db5f8b30cf6c0e3bd",
+      "bytes": 8192
     },
     {
       "path": "/src/storage.js",
-      "sha256": "458d6c6ac6fb060f433e843cc2bffd1518ef35c030258637d64c08816978bdba",
-      "bytes": 14192
+      "sha256": "eaa83173c58cfab7d630bbd3e9ebb8b9ef94f48983f0fe5f5374e11aa51a796d",
+      "bytes": 14699
     },
     {
       "path": "/src/tile-sets.js",
@@ -711,8 +806,8 @@
     },
     {
       "path": "/styles/game.css",
-      "sha256": "6489be5feaf3603b99700bb002d641aa8bf84ad6e3baa2294b72f9c74816373f",
-      "bytes": 16128
+      "sha256": "26d8d546e0352abb80d247a8775996f0c6c0a65132c3e493ab6a4dbdaa6c35e5",
+      "bytes": 18974
     }
   ],
   "media": []

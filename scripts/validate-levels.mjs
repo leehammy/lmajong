@@ -35,7 +35,7 @@ for(const [index,level] of content.levels.entries()) {
   const layout=byId.get(level.layoutId);assert(layout,'Missing layout');used.add(level.layoutId);
   assert(Number.isInteger(level.seed)&&level.seed>=0&&level.seed<=0xffffffff);
   assert(Number.isInteger(level.difficulty)&&level.difficulty>=1&&level.difficulty<=10);
-  if(level.id>16&&level.id<=150) assert(level.difficulty>=4,'Deals after the opening must have real decisions');
+  if(level.id>14) assert(level.difficulty>=4,'Deals after the opening must have real decisions');
   assert(level.faces.every(f=>Number.isInteger(f)&&!!FACES[f]));
   const counts=new Map();
   for(const f of level.faces) {const face=FACES[f],key=['flower','season'].includes(face.suit)?face.suit:face.suit+face.val; counts.set(key,(counts.get(key)??0)+1);}
@@ -46,10 +46,9 @@ for(const [index,level] of content.levels.entries()) {
   assert(remaining(game.tiles)===0,'Board did not clear');
   const board=sha(canonical(layout.positions,level.faces));assert(!boards.has(board),'Duplicate deal up to planar transforms');boards.add(board);
   assert(level.boardHash===sha(layout.geometryHash+':'+level.faces.join(',')),'Content hash mismatch');
-  if(level.id<=16) assert.equal(layout.id,'opening-'+String(level.id).padStart(2,'0'),'Levels 1–16 are the designed opening boards');
-  for(const [to,max] of [[5,44],[10,60],[30,96],[60,112],[100,136]]) if(level.id<=to) assert(layout.tileCount<=max,'Opening curve too large at level '+level.id);
+  for(const [to,min,max] of [[10,84,100],[30,88,120],[60,100,144],[100,102,144],[150,140,144],[Infinity,100,144]]) if(level.id<=to) {assert(layout.tileCount>=min&&layout.tileCount<=max,`Level ${level.id} has ${layout.tileCount} tiles, expected ${min}–${max}`);break;}
   if(level.id<=150) assert(layout.layers>=2,'Every opening level is layered');
-  if(level.id>=17&&level.id<30&&level.id%2) assert(layout.id.startsWith('picture-'),'Odd levels 17–29 are picture boards');
+  if(level.id<=31&&level.id%2) assert(layout.id.startsWith('picture-'),'Odd levels up to 31 are picture boards');
   const c=Math.floor(index/100);chapters[c]??={from:index+1,to:0,count:0,tiles:0,complexity:0};
   chapters[c].to=level.id;chapters[c].count++;chapters[c].tiles+=layout.tileCount;chapters[c].complexity+=layout.complexity;
   // The game ships seeds only, so every level must deal exactly the board that was validated.

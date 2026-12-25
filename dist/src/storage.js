@@ -12,8 +12,16 @@ let recoveryPromise;
 
 export function defaultSave() {
   return { schema: 1, level: 1, unlocked: 1, coins: 0, completed: [],
-    owned: ['mist', 'ivory', 'sage'], settings: { background: 'mist', tile: 'ivory', board: 'sage',
-      sound: true, showFree: true, reduceMotion: false, music: true, musicVolume: 50, soundVolume: 80, faces: 'pictures', facesChosen: false }, game: null };
+    owned: ['seasons', 'mist', 'ivory', 'sage'], settings: { background: 'seasons', tile: 'ivory', board: 'sage',
+      sound: true, showFree: false, reduceMotion: false, battery: false, music: true, musicVolume: 50, soundVolume: 80, faces: 'pictures', facesChosen: false, look: 2 }, game: null };
+}
+/** Once per save from before 1.2: dimming goes off, and the old default garden becomes Seasons. Anything chosen since stays. */
+export function newLook(save) {
+  if (save.settings.look >= 2) return save;
+  save.settings.showFree = false;
+  if (save.settings.background === 'mist') save.settings.background = 'seasons';
+  save.settings.look = 2;
+  return save;
 }
 const integer = (v, min = 0, max = 10000000) => Number.isSafeInteger(v) && v >= min && v <= max;
 const name = v => typeof v === 'string' && /^[a-zA-Z0-9_-]{1,80}$/.test(v);
@@ -82,7 +90,8 @@ export function validateSave(save) {
     || ('music' in s && typeof s.music !== 'boolean')
     || !['musicVolume', 'soundVolume'].every(k => !(k in s) || integer(s[k], 0, 100))
     || ('faces' in s && !['classic', 'numbered', 'pictures', 'patterns'].includes(s.faces))
-    || ('facesChosen' in s && typeof s.facesChosen !== 'boolean')) return false;
+    || ('facesChosen' in s && typeof s.facesChosen !== 'boolean') || ('battery' in s && typeof s.battery !== 'boolean')
+    || ('look' in s && !integer(s.look, 1, 1000))) return false;
   if (save.game !== null && !validGame(save.game, save.level, save.completed.includes(save.level))) return false;
   // Optional since 1.1: the daily puzzle slot and which board is open.
   if ('mode' in save && !['journey', 'daily'].includes(save.mode)) return false;

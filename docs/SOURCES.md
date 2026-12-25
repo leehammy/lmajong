@@ -28,7 +28,7 @@ The adapted engine's original relevant functions appear in myMahjong `index.html
 
 Seven small flat introductory boards are explicit adaptations of the foundation's base-grid layout, named First Garden, Quiet Pond, Bamboo Path, Stepping Stones, Sage Terrace, Garden Gate and Lantern Walk. They are identified as adaptations in metadata. Historical imported names and authors are preserved.
 
-All geometry is converted to `{x,y,z}` positions, where 2 logical units equal one tile span. Layouts favour landscape orientation without changing tile face aspect ratio. Each retained layout has a complete removal proof after conversion and orientation.
+All geometry is converted to `{x,y,z}` positions, where 2 logical units equal one tile span. Each layout is stood whichever way up draws the bigger tile on an upright phone, without changing tile face aspect ratio. Each retained layout has a complete removal proof after conversion and orientation.
 
 ## Reproduce without network access
 
@@ -47,8 +47,12 @@ Generated release files: `data/layouts.json` (geometry + provenance), `data/leve
 
 ## Actual validated content
 
-The release contains **5,200 distinct solvable Journey deals across 857 of the 1,296 playable geometries**. Every one of the 668,438 tile placements is covered by two winning-sequence replays: the original uncached free/match rules and the public gameplay API. The validator also checks matching-group parity, coordinate integrity/support, consecutive level IDs, opening difficulty limits, reproducible seed samples and board uniqueness including reflections/rotations.
+The release contains **5,200 distinct solvable Journey deals across 436 of the 1,296 playable geometries**. Every one of the 712,762 tile placements is covered by two winning-sequence replays: the original uncached free/match rules and the public gameplay API. The validator also checks matching-group parity, coordinate integrity/support, consecutive level IDs, opening difficulty limits, reproducible seed samples and board uniqueness including reflections/rotations.
 
-Levels 1–16 are hand-designed opening boards (`scripts/opening-boards.mjs`, GPL-3.0-only, L’s Majong contributors), each stacked from the first level and growing from 28 to 90 tiles. Levels 17–100 then climb through size bands, taking boards from evenly spaced complexity buckets: through 30 at most 90 tiles; through 60 at most 96 with 3–5 layers; through 100 at most 120. Levels 101–150 use the full donor layouts. Afterwards the full donor library cycles with a 40–80 tile layered breather every sixth level. Difficulty metadata is a heuristic based on tile count, layers and initial free tiles; it is not a measured human skill rating. The app can create additional deterministic deals locally after the prebuilt library.
+Levels climb through size bands (`BANDS` in `scripts/generate-levels.mjs`), taking upright boards from evenly spaced complexity buckets: 84–100 tiles to Level 10, up to 120 to Level 30, then up to 144. The 16 hand-designed boards in `scripts/opening-boards.mjs` stay in the library but are no longer Journey levels. Difficulty metadata is a heuristic based on tile count, layers and initial free tiles; it is not a measured human skill rating. The app can create additional deterministic deals locally after the prebuilt library.
 
 Initial solvability does not mean every legal player choice preserves a solution. Hints, undo and reshuffle remain free. Reshuffle preserves the remaining face multiset when a removal proof exists; when the remaining geometry is unpairable, it supplies a fresh proven board of the same level while retaining Journey progress and coins.
+
+## Seasonal backgrounds
+
+`assets/scenes/` holds the season and holiday pictures from Solitower, the project owner’s own game, and `src/calendar.js` is a port of its calendar. `bonfire-night` and `hogmanay` are darkened by `scripts/night-scenes.py`.

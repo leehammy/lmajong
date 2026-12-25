@@ -4,8 +4,8 @@
   "levels": 5200,
   "uniqueDealsIncludingReflections": 5200,
   "uniqueLayoutsIncludingReflections": 1296,
-  "layoutsUsed": 857,
-  "tilesReplayed": 668438,
+  "layoutsUsed": 436,
+  "tilesReplayed": 712762,
   "tests": [
     "Every stored winning sequence replayed against original free/match rules",
     "Every stored winning sequence replayed through gameplay API",
@@ -20,315 +20,315 @@
     {
       "from": 1,
       "to": 100,
-      "meanTiles": 94.9,
-      "meanGeometryComplexity": 16.54
+      "meanTiles": 126.44,
+      "meanGeometryComplexity": 17.95
     },
     {
       "from": 101,
       "to": 200,
-      "meanTiles": 135.56,
-      "meanGeometryComplexity": 20.26
+      "meanTiles": 140.78,
+      "meanGeometryComplexity": 20.45
     },
     {
       "from": 201,
       "to": 300,
-      "meanTiles": 128.4,
-      "meanGeometryComplexity": 18.93
+      "meanTiles": 136.78,
+      "meanGeometryComplexity": 19.89
     },
     {
       "from": 301,
       "to": 400,
-      "meanTiles": 130.08,
-      "meanGeometryComplexity": 20.09
+      "meanTiles": 137.46,
+      "meanGeometryComplexity": 20.26
     },
     {
       "from": 401,
       "to": 500,
-      "meanTiles": 127.74,
-      "meanGeometryComplexity": 20.15
+      "meanTiles": 137.24,
+      "meanGeometryComplexity": 19.58
     },
     {
       "from": 501,
       "to": 600,
-      "meanTiles": 128.44,
-      "meanGeometryComplexity": 19.41
+      "meanTiles": 136.84,
+      "meanGeometryComplexity": 19.98
     },
     {
       "from": 601,
       "to": 700,
-      "meanTiles": 131.22,
-      "meanGeometryComplexity": 20.38
+      "meanTiles": 137.4,
+      "meanGeometryComplexity": 19.8
     },
     {
       "from": 701,
       "to": 800,
-      "meanTiles": 128.14,
-      "meanGeometryComplexity": 20.03
+      "meanTiles": 136.84,
+      "meanGeometryComplexity": 19.82
     },
     {
       "from": 801,
       "to": 900,
-      "meanTiles": 127.64,
-      "meanGeometryComplexity": 19.87
+      "meanTiles": 137.2,
+      "meanGeometryComplexity": 19.53
     },
     {
       "from": 901,
       "to": 1000,
-      "meanTiles": 129.46,
-      "meanGeometryComplexity": 19.77
+      "meanTiles": 137.64,
+      "meanGeometryComplexity": 19.94
     },
     {
       "from": 1001,
       "to": 1100,
-      "meanTiles": 130.22,
-      "meanGeometryComplexity": 20.16
+      "meanTiles": 137.2,
+      "meanGeometryComplexity": 19.63
     },
     {
       "from": 1101,
       "to": 1200,
-      "meanTiles": 128.94,
-      "meanGeometryComplexity": 19.72
+      "meanTiles": 136.96,
+      "meanGeometryComplexity": 19.55
     },
     {
       "from": 1201,
       "to": 1300,
-      "meanTiles": 129.1,
-      "meanGeometryComplexity": 19.25
+      "meanTiles": 137.42,
+      "meanGeometryComplexity": 20.2
     },
     {
       "from": 1301,
       "to": 1400,
-      "meanTiles": 129.82,
-      "meanGeometryComplexity": 20.36
+      "meanTiles": 137.2,
+      "meanGeometryComplexity": 19.94
     },
     {
       "from": 1401,
       "to": 1500,
-      "meanTiles": 128.02,
-      "meanGeometryComplexity": 20.11
+      "meanTiles": 137.3,
+      "meanGeometryComplexity": 19.57
     },
     {
       "from": 1501,
       "to": 1600,
-      "meanTiles": 129.26,
-      "meanGeometryComplexity": 19.81
+      "meanTiles": 137.5,
+      "meanGeometryComplexity": 19.44
     },
     {
       "from": 1601,
       "to": 1700,
-      "meanTiles": 128.74,
-      "meanGeometryComplexity": 19.52
+      "meanTiles": 137.04,
+      "meanGeometryComplexity": 20.18
     },
     {
       "from": 1701,
       "to": 1800,
-      "meanTiles": 129.48,
-      "meanGeometryComplexity": 20.07
+      "meanTiles": 136.96,
+      "meanGeometryComplexity": 19.68
     },
     {
       "from": 1801,
       "to": 1900,
-      "meanTiles": 130.28,
-      "meanGeometryComplexity": 20.61
+      "meanTiles": 137.48,
+      "meanGeometryComplexity": 20.11
     },
     {
       "from": 1901,
       "to": 2000,
-      "meanTiles": 128.94,
-      "meanGeometryComplexity": 19.37
+      "meanTiles": 137.08,
+      "meanGeometryComplexity": 19.19
     },
     {
       "from": 2001,
       "to": 2100,
-      "meanTiles": 128.72,
-      "meanGeometryComplexity": 19.23
+      "meanTiles": 136.72,
+      "meanGeometryComplexity": 20
     },
     {
       "from": 2101,
       "to": 2200,
-      "meanTiles": 130.84,
-      "meanGeometryComplexity": 19.91
+      "meanTiles": 137.38,
+      "meanGeometryComplexity": 20.23
     },
     {
       "from": 2201,
       "to": 2300,
-      "meanTiles": 129.98,
-      "meanGeometryComplexity": 20.29
+      "meanTiles": 136.78,
+      "meanGeometryComplexity": 19.69
     },
     {
       "from": 2301,
       "to": 2400,
-      "meanTiles": 128.68,
-      "meanGeometryComplexity": 19.42
+      "meanTiles": 136.88,
+      "meanGeometryComplexity": 19.78
     },
     {
       "from": 2401,
       "to": 2500,
-      "meanTiles": 127.92,
-      "meanGeometryComplexity": 19.77
+      "meanTiles": 137.54,
+      "meanGeometryComplexity": 19.95
     },
     {
       "from": 2501,
       "to": 2600,
-      "meanTiles": 128.2,
-      "meanGeometryComplexity": 19.38
+      "meanTiles": 137.72,
+      "meanGeometryComplexity": 19.85
     },
     {
       "from": 2601,
       "to": 2700,
-      "meanTiles": 128.88,
-      "meanGeometryComplexity": 19.72
+      "meanTiles": 136.96,
+      "meanGeometryComplexity": 19.25
     },
     {
       "from": 2701,
       "to": 2800,
-      "meanTiles": 128.98,
-      "meanGeometryComplexity": 19.91
+      "meanTiles": 137.82,
+      "meanGeometryComplexity": 20.07
     },
     {
       "from": 2801,
       "to": 2900,
-      "meanTiles": 127.98,
-      "meanGeometryComplexity": 19.9
+      "meanTiles": 136.96,
+      "meanGeometryComplexity": 19.61
     },
     {
       "from": 2901,
       "to": 3000,
-      "meanTiles": 129.12,
-      "meanGeometryComplexity": 19.37
+      "meanTiles": 137.08,
+      "meanGeometryComplexity": 19.99
     },
     {
       "from": 3001,
       "to": 3100,
-      "meanTiles": 129.84,
-      "meanGeometryComplexity": 19.76
+      "meanTiles": 137.58,
+      "meanGeometryComplexity": 19.79
     },
     {
       "from": 3101,
       "to": 3200,
-      "meanTiles": 129.64,
-      "meanGeometryComplexity": 20.39
+      "meanTiles": 137.08,
+      "meanGeometryComplexity": 19.49
     },
     {
       "from": 3201,
       "to": 3300,
-      "meanTiles": 127.2,
-      "meanGeometryComplexity": 20.05
+      "meanTiles": 137.1,
+      "meanGeometryComplexity": 19.65
     },
     {
       "from": 3301,
       "to": 3400,
-      "meanTiles": 129,
-      "meanGeometryComplexity": 19.5
+      "meanTiles": 137.22,
+      "meanGeometryComplexity": 19.73
     },
     {
       "from": 3401,
       "to": 3500,
-      "meanTiles": 129.94,
-      "meanGeometryComplexity": 20.18
+      "meanTiles": 137.76,
+      "meanGeometryComplexity": 19.67
     },
     {
       "from": 3501,
       "to": 3600,
-      "meanTiles": 128.02,
-      "meanGeometryComplexity": 20.09
+      "meanTiles": 136.9,
+      "meanGeometryComplexity": 20.52
     },
     {
       "from": 3601,
       "to": 3700,
-      "meanTiles": 129.88,
-      "meanGeometryComplexity": 19.85
+      "meanTiles": 137.22,
+      "meanGeometryComplexity": 19.35
     },
     {
       "from": 3701,
       "to": 3800,
-      "meanTiles": 130.16,
-      "meanGeometryComplexity": 20.03
+      "meanTiles": 136.98,
+      "meanGeometryComplexity": 19.73
     },
     {
       "from": 3801,
       "to": 3900,
-      "meanTiles": 128.98,
-      "meanGeometryComplexity": 19.29
+      "meanTiles": 136.94,
+      "meanGeometryComplexity": 19.64
     },
     {
       "from": 3901,
       "to": 4000,
-      "meanTiles": 130.56,
-      "meanGeometryComplexity": 19.92
+      "meanTiles": 137.16,
+      "meanGeometryComplexity": 20.13
     },
     {
       "from": 4001,
       "to": 4100,
-      "meanTiles": 128.92,
-      "meanGeometryComplexity": 19.95
+      "meanTiles": 136.72,
+      "meanGeometryComplexity": 20.18
     },
     {
       "from": 4101,
       "to": 4200,
-      "meanTiles": 128.74,
-      "meanGeometryComplexity": 19.73
+      "meanTiles": 137.06,
+      "meanGeometryComplexity": 19.65
     },
     {
       "from": 4201,
       "to": 4300,
-      "meanTiles": 128.42,
-      "meanGeometryComplexity": 19.7
+      "meanTiles": 137.06,
+      "meanGeometryComplexity": 19.79
     },
     {
       "from": 4301,
       "to": 4400,
-      "meanTiles": 129.14,
-      "meanGeometryComplexity": 20.14
+      "meanTiles": 137.12,
+      "meanGeometryComplexity": 20.11
     },
     {
       "from": 4401,
       "to": 4500,
-      "meanTiles": 128.54,
-      "meanGeometryComplexity": 19.71
+      "meanTiles": 136.74,
+      "meanGeometryComplexity": 19.47
     },
     {
       "from": 4501,
       "to": 4600,
-      "meanTiles": 130.66,
-      "meanGeometryComplexity": 20.16
+      "meanTiles": 137.98,
+      "meanGeometryComplexity": 19.61
     },
     {
       "from": 4601,
       "to": 4700,
-      "meanTiles": 127.8,
-      "meanGeometryComplexity": 19.72
+      "meanTiles": 136.88,
+      "meanGeometryComplexity": 19.93
     },
     {
       "from": 4701,
       "to": 4800,
-      "meanTiles": 129.4,
-      "meanGeometryComplexity": 20.09
+      "meanTiles": 137.32,
+      "meanGeometryComplexity": 20.22
     },
     {
       "from": 4801,
       "to": 4900,
-      "meanTiles": 129.6,
-      "meanGeometryComplexity": 19.48
+      "meanTiles": 137.52,
+      "meanGeometryComplexity": 19.47
     },
     {
       "from": 4901,
       "to": 5000,
-      "meanTiles": 127.92,
-      "meanGeometryComplexity": 19.44
+      "meanTiles": 137.72,
+      "meanGeometryComplexity": 19.26
     },
     {
       "from": 5001,
       "to": 5100,
-      "meanTiles": 128.58,
-      "meanGeometryComplexity": 20.11
+      "meanTiles": 137.38,
+      "meanGeometryComplexity": 20.17
     },
     {
       "from": 5101,
       "to": 5200,
-      "meanTiles": 129.76,
-      "meanGeometryComplexity": 19.84
+      "meanTiles": 137.58,
+      "meanGeometryComplexity": 20.05
     }
   ],
-  "contentSha256": "f48a4c3fa0527b14f047ddfb903231b68a48ba9d5434e7808ae2f2019ef065c3"
+  "contentSha256": "d030be09c2674ea3e2a55fc54e15907d768261a3edb8b10ad63257a2940bb116"
 }
