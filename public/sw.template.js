@@ -10,7 +10,7 @@ const clientBuilds = new Map();
 let poorUntil = 0;
 const manifest = { format: 1, appId: APP_ID, buildId: BUILD_ID, version: VERSION, core: FILES, media: [] };
 const unavailable = () => new Response('Reconnect once to finish saving the game for offline use.', { status: 503, headers: { 'Content-Type': 'text/plain; charset=utf-8' } });
-async function network(url, milliseconds = 3000, consume = response => response) {
+async function network(url, milliseconds = 3000, consume = response => response, options = {}) {
   if (self.navigator.onLine === false || Date.now() < poorUntil) throw Error('No usable signal');
   const controller = new AbortController();
   let timer;
@@ -22,7 +22,7 @@ async function network(url, milliseconds = 3000, consume = response => response)
     }, milliseconds);
   });
   const complete = async () => {
-    const response = await fetch(url, { cache: 'no-store', signal: controller.signal });
+    const response = await fetch(url, { cache: 'no-store', ...options, signal: controller.signal });
     // Buffering removes Fetch response metadata, so reject redirects before rewrapping.
     if (response.redirected || ['opaque', 'opaqueredirect'].includes(response.type)) throw Error('Redirected or unreadable response');
     const bytes = await response.arrayBuffer();
@@ -66,18 +66,44 @@ async function ranged(request, response) {
     'Content-Range': `bytes ${start}-${end}/${size}`, 'Content-Length': String(end - start + 1), 'Accept-Ranges': 'bytes' } });
 }
 async function verified(file) {
-  return network(file.path, 20000, async response => {
+  const check = async response => {
     if (!mimeOkay(file, response) || await hash(response) !== file.sha256) throw Error(`Incomplete or corrupt release: ${file.path}`);
     return response;
-  });
+  };
+  // Allow for large files on slow connections: 20 seconds plus the time the file takes at 30 KB/s.
+  const limit = 20000 + Math.ceil((file.bytes || 0) / 30);
+  // Take the copy the page or an interrupted install already fetched, without another request. The checksum decides
+  // whether it is right; a stale one is fetched again below.
+  const cache = ['/', '/build-info.json', '/manifest.webmanifest'].includes(file.path) ? 'no-store' : 'force-cache';
+  try { return await network(file.path, limit, check, { cache, priority: 'low' }); }
+  catch (error) { if (!error.message.startsWith('Incomplete or corrupt')) throw error; return network(file.path, limit, check); }
+}
+// An update downloads only what changed: files whose checksum matches an earlier release are copied from its cache.
+async function earlierReleases() {
+  const names = (await caches.keys()).filter(name => name.startsWith(PREFIX) && name !== CACHE).reverse();
+  return Promise.all(names.map(async name => {
+    const cache = await caches.open(name), saved = await cache.match('/offline-manifest.json').then(r => r?.json()).catch(() => null);
+    return { cache, hashes: new Map((saved?.core || []).map(file => [file.path, file.sha256])) };
+  }));
+}
+async function reuse(file, releases) {
+  for (const { cache, hashes } of releases) {
+    if (hashes.get(file.path) !== file.sha256) continue;
+    const response = await cache.match(file.path).catch(() => null);
+    if (response && mimeOkay(file, response) && await hash(response) === file.sha256) return response;
+  }
+  return null;
 }
 self.addEventListener('install', event => event.waitUntil((async () => {
   const cache = await caches.open(CACHE);
   try {
+    const releases = await earlierReleases();
     let cursor = 0;
-    const run = async () => { while (cursor < FILES.length) {
-      const file = FILES[cursor++];
-      await cache.put(file.path, await verified(file));
+    // Smallest first, so the music does not hold up the files the game needs to open.
+    const queue = [...FILES].sort((a, b) => a.bytes - b.bytes);
+    const run = async () => { while (cursor < queue.length) {
+      const file = queue[cursor++];
+      await cache.put(file.path, await reuse(file, releases) || await verified(file));
     } };
     const results = await Promise.allSettled([run(), run(), run()]);
     const failed = results.find(result => result.status === 'rejected');

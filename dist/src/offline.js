@@ -1,5 +1,5 @@
 /** Nonblocking offline/update UI adapter. Render the game before calling this. */
-export const APP_VERSION = '1.0.0';
+export const APP_VERSION = '1.1.0';
 export function initOffline({ onStatus = () => {}, onUpdate = () => {}, beforeReload = () => true } = {}) {
   const buildId = document.querySelector('meta[name="app-build"]')?.content || 'development';
   const version = document.querySelector('meta[name="app-version"]')?.content || APP_VERSION;
@@ -53,7 +53,8 @@ export function initOffline({ onStatus = () => {}, onUpdate = () => {}, beforeRe
       if (manual) emit('offline', reason);
       return { ok: false, reason };
     }
-    if (!manual && Date.now() - lastCheck < 60000) return { ok: false, reason: 'Recently checked.' };
+    // Every check wakes the phone's radio, so look on opening and then at most every half hour.
+    if (!manual && Date.now() - lastCheck < 1800000) return { ok: false, reason: 'Recently checked.' };
     lastCheck = Date.now(); busy = true;
     const controller = new AbortController(), timer = setTimeout(() => controller.abort(), 3000);
     if (manual) emit('checking', 'Checking for an update…');
@@ -70,7 +71,7 @@ export function initOffline({ onStatus = () => {}, onUpdate = () => {}, beforeRe
       } else if (manual) emit('current', 'You have the latest version.');
       return { ok: true, remote: remote.buildId };
     } catch {
-      poorUntil = Date.now() + 90000;
+      poorUntil = Date.now() + 90000; lastCheck = 0;
       const reason = 'The connection did not answer. Your saved game is ready to keep playing; checks will pause for 90 seconds.';
       emit('weak-signal', reason, { cooldownMs: 90000 });
       return { ok: false, reason };

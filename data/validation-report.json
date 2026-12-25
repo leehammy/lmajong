@@ -14,7 +14,7 @@
     "All layouts unique up to translation/reflection/rotation",
     "All boards unique including eight planar transforms",
     "Opening tile/layer limits checked",
-    "100 deterministic reproduction samples checked"
+    "Every level re-dealt from its seed with an identical result"
   ],
   "curve": [
     {

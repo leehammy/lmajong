@@ -3,6 +3,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { createHash } from 'node:crypto';
 import { generateDeal, seededRandom, shuffleArray, validateSolution } from '../src/engine.js';
+import { levelSeed } from '../src/library.js';
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const library = JSON.parse(fs.readFileSync(path.join(root,'data/layouts.json'),'utf8'));
 const pictures = library.filter(l=>l.id.startsWith('picture-')), layouts = library.filter(l=>!l.id.startsWith('picture-'));
@@ -50,7 +51,7 @@ for(let id=1;id<=COUNT;id++) {
   }
   lastLayout=layout.id;
   const difficulty=dealDifficulty(id);
-  let seed=(0x4c534d4a+Math.imul(id,0x9e3779b1))>>>0,deal,key;
+  let seed=levelSeed(id),deal,key;
   for(let attempt=0;attempt<100;attempt++,seed=(seed+1)>>>0) {
     try { deal=generateDeal(layout,seed,difficulty); } catch {continue;}
     key=createHash('sha256').update(layout.geometryHash+':'+deal.faces.join(',')).digest('hex');

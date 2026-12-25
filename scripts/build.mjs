@@ -2,6 +2,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import crypto from 'node:crypto';
 import { fileURLToPath } from 'node:url';
+import { packLibrary } from '../src/library.js';
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const dist = path.join(root, 'dist');
 if (path.dirname(dist) !== root || path.basename(dist) !== 'dist') throw Error('Unsafe build target');
@@ -23,7 +24,11 @@ const copy = (source, target) => {
     }
   } else { fs.mkdirSync(path.dirname(target), { recursive: true }); fs.copyFileSync(source, target); }
 };
-for (const name of ['index.html', 'src', 'styles', 'style.css', 'styles.css', 'assets', 'data']) copy(path.join(root, name), path.join(dist, name));
+for (const name of ['index.html', 'src', 'styles', 'style.css', 'styles.css', 'assets']) copy(path.join(root, name), path.join(dist, name));
+// Ship the packed library; the full data files stay in the source.
+const data = name => JSON.parse(fs.readFileSync(path.join(root, 'data', name), 'utf8'));
+fs.mkdirSync(path.join(dist, 'data'), { recursive: true });
+fs.writeFileSync(path.join(dist, 'data/library.json'), JSON.stringify(packLibrary(data('levels.json').levels, data('layouts.json'))));
 copy(path.join(root, 'public'), dist);
 const walk = directory => fs.readdirSync(directory, { withFileTypes: true }).sort((a,b)=>a.name.localeCompare(b.name)).flatMap(entry => entry.isDirectory() ? walk(path.join(directory, entry.name)) : [path.join(directory, entry.name)]);
 const sha = data => crypto.createHash('sha256').update(data).digest('hex');

@@ -43,7 +43,7 @@ node --test tests/engine.test.mjs
 
 `vendor/layout-sources` includes the original selected source data and conversion helper inputs. The foundation's pure layout declarations are an attributed excerpt of its Unlicensed index. Source files from KDE retain their `.desktop` companions; PySol source copyright headers are intact. The importer evaluates only known vendored JavaScript data declarations in a Node VM and parses PySol literals without executing Python. It does not fetch arbitrary URLs.
 
-Generated release files: `data/layouts.json` (geometry + provenance), `data/levels.json` (all 5,200 assigned deals + complete winning witnesses), `data/layout-audit.json` (import decisions), `data/validation-report.json` (full replay results, curve, content hash). Browser runtime requests only the generated library. No solution is shown in the player UI.
+Generated release files: `data/layouts.json` (geometry + provenance), `data/levels.json` (all 5,200 assigned deals + complete winning witnesses; the build packs both into the small `dist/data/library.json` that players download), `data/layout-audit.json` (import decisions), `data/validation-report.json` (full replay results, curve, content hash). Browser runtime requests only the generated library. No solution is shown in the player UI.
 
 ## Actual validated content
 

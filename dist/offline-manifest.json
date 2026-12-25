@@ -1,8 +1,8 @@
 {
   "format": 1,
   "appId": "ls-majong",
-  "version": "1.0.0",
-  "buildId": "1.0.0-7208436a717a6a48",
+  "version": "1.1.0",
+  "buildId": "1.1.0-354e4fdc1e8d5798",
   "core": [
     {
       "path": "/assets/garden-portrait.svg",
@@ -631,28 +631,13 @@
     },
     {
       "path": "/build-info.json",
-      "sha256": "86a91e3bed5c17107631c99d552b77534cdac1d1681979b254fc45b9a80eff1c",
+      "sha256": "7cea88b084e491cd0b52cb0e0c653a4176d74cb2175b6975ab04a8b58effd4db",
       "bytes": 87
     },
     {
-      "path": "/data/layout-audit.json",
-      "sha256": "d876e59dc45159c91789d7f60f68d74b358957a68635fcde8d53ce5c40199993",
-      "bytes": 5858
-    },
-    {
-      "path": "/data/layouts.json",
-      "sha256": "eab41d52d3a40b81f5d8e72c8f3a221bd816eae5d12939865c03cd6f2f92f0bf",
-      "bytes": 2932373
-    },
-    {
-      "path": "/data/levels.json",
-      "sha256": "f48a4c3fa0527b14f047ddfb903231b68a48ba9d5434e7808ae2f2019ef065c3",
-      "bytes": 5594885
-    },
-    {
-      "path": "/data/validation-report.json",
-      "sha256": "61e9543163bc33123a165dade035e94136906564aa1f8f22226406bd7f77537b",
-      "bytes": 6787
+      "path": "/data/library.json",
+      "sha256": "735bcd8c62a57cd14d1c7de1fa1fbec36a0addf45a8513d94ebe6fef6805cd8c",
+      "bytes": 428548
     },
     {
       "path": "/icons/apple-touch-icon.png",
@@ -681,7 +666,7 @@
     },
     {
       "path": "/",
-      "sha256": "2e1f15ead3f4aebb779a709b3983b285e8a8882aee45c5c90eb6f1b04aaaf461",
+      "sha256": "388cc3252c9f0956dcec52c8fa51e98602256fb5fb90a65f1d45d4f4926a8896",
       "bytes": 3556
     },
     {
@@ -691,8 +676,8 @@
     },
     {
       "path": "/src/app.js",
-      "sha256": "e38dc925db2d831b4dea86696ce9c6057e8c54a94c99296ac9eb2af3f515a012",
-      "bytes": 34942
+      "sha256": "1719892ce638cc2312cb1dd60f67c0c3df4ac2ab87a62f4adaae20d712736917",
+      "bytes": 35723
     },
     {
       "path": "/src/engine.js",
@@ -705,9 +690,14 @@
       "bytes": 2522
     },
     {
+      "path": "/src/library.js",
+      "sha256": "d5215ced216bfaffaf89e504c84f619a54c810f489a1aeddc5b106e9e3885886",
+      "bytes": 2080
+    },
+    {
       "path": "/src/offline.js",
-      "sha256": "612ddbdb4e6a7a6cc8065c2a171bbfb39aef083c82f085c66e75899fe880af32",
-      "bytes": 7890
+      "sha256": "5194294ec698c4eaeb66c48cc7ddd1b00c2e3175c67de788466b7f712ef89c12",
+      "bytes": 8003
     },
     {
       "path": "/src/storage.js",
@@ -721,8 +711,8 @@
     },
     {
       "path": "/styles/game.css",
-      "sha256": "ebe158ba2ec6882ba97f37d70823fb823eba71220de5ac685e6263636786ad04",
-      "bytes": 16261
+      "sha256": "6489be5feaf3603b99700bb002d641aa8bf84ad6e3baa2294b72f9c74816373f",
+      "bytes": 16128
     }
   ],
   "media": []

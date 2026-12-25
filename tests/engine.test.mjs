@@ -109,3 +109,12 @@ test('every tile set has a picture for every face, shared only within flowers an
     }
   }
 });
+test('the packed library the game ships opens to exactly the validated levels and boards',async()=>{
+  const {packLibrary,unpackLibrary}=await import('../src/library.js');
+  const packed=unpackLibrary(JSON.parse(JSON.stringify(packLibrary(levels,layouts))));
+  assert.deepEqual(packed.levels,levels.map(({id,layoutId,difficulty,seed})=>({id,layoutId,difficulty,seed})));
+  for(const l of packed.layouts){const full=byId.get(l.id);assert.deepEqual([l.positions,l.tileCount,l.layers],[full.positions,full.tileCount,full.layers]);}
+  const pool=(list,min,max)=>list.filter(l=>l.tileCount>=min&&l.tileCount<=max&&l.layers>=2).map(l=>l.id);
+  assert.deepEqual(pool(packed.layouts,60,144),pool(layouts,60,144),'Daily puzzles pick from the same list');
+  assert.throws(()=>unpackLibrary({}),/missing/);
+});
