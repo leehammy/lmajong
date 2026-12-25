@@ -98,3 +98,14 @@ test('deal difficulty controls repeated symbols and every deal stays solvable',(
   }
   for(const level of levels) if(level.id>16&&level.id<=150) assert(level.difficulty>=4);
 });
+test('every tile set has a picture for every face, shared only within flowers and seasons',async()=>{
+  const {TILE_SETS}=await import('../src/tile-sets.js');
+  for(const set of Object.values(TILE_SETS)) {
+    const owner=new Map();
+    for(const f of FACES) {
+      const face=set.faces[f.suit][f.val-1],group=['flower','season'].includes(f.suit)?f.suit:f.suit+f.val;assert(face?.[0]&&face[1],'Missing face '+group);
+      assert(fs.existsSync(new URL('../'+set.path+face[0]+set.type,import.meta.url)),'Missing image '+face[0]);
+      assert.equal(owner.get(face[0])??group,group,'Two faces share '+face[0]);owner.set(face[0],group);
+    }
+  }
+});

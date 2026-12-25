@@ -4,7 +4,8 @@ import { fileURLToPath } from 'node:url';
 import { createHash } from 'node:crypto';
 import { generateDeal, seededRandom, shuffleArray, validateSolution } from '../src/engine.js';
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
-const layouts = JSON.parse(fs.readFileSync(path.join(root,'data/layouts.json'),'utf8'));
+const library = JSON.parse(fs.readFileSync(path.join(root,'data/layouts.json'),'utf8'));
+const pictures = library.filter(l=>l.id.startsWith('picture-')), layouts = library.filter(l=>!l.id.startsWith('picture-'));
 const COUNT = 5200;
 const levels=[], seen=new Set();
 let lastLayout='', cycles=new Map();
@@ -20,6 +21,8 @@ const BANDS=[
 // each other. Levels 1–2 teach the rules with no wrong moves; from there every band adds decisions.
 // After 150 the sixth-level breathers drop back to a gentler deal.
 const dealDifficulty=id=>id<=2?1:id<=8?2:id<=16?3:id<=40?4:id<=80?5:id<=150?6:id%6===0?4:7;
+// Picture boards take every second level to 29, then every third to 103, in the order they are listed.
+const pictureAt=id=>id<17||id>103?undefined:id<30?(id%2?pictures[(id-17)/2]:undefined):id>30&&(id-31)%3===0?pictures[7+(id-31)/3]:undefined;
 // One board per level from evenly spaced complexity buckets, chosen within the bucket by seed.
 function bandPick(band,id) {
   if(!band.picks) {
@@ -35,6 +38,7 @@ for(let id=1;id<=COUNT;id++) {
   let layout;
   const band=BANDS.find(b=>id>=b.from&&id<=b.to);
   if(id<=openings.length) layout=openings[id-1];
+  else if(pictureAt(id)) layout=pictureAt(id);
   else if(band) layout=bandPick(band,id);
   else {
     const pool=id%6===0?fit(40,80,2,9):fit(84,144,1,9,classic);

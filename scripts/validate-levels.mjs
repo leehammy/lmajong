@@ -49,6 +49,7 @@ for(const [index,level] of content.levels.entries()) {
   if(level.id<=16) assert.equal(layout.id,'opening-'+String(level.id).padStart(2,'0'),'Levels 1–16 are the designed opening boards');
   for(const [to,max] of [[5,44],[10,60],[30,96],[60,112],[100,136]]) if(level.id<=to) assert(layout.tileCount<=max,'Opening curve too large at level '+level.id);
   if(level.id<=150) assert(layout.layers>=2,'Every opening level is layered');
+  if(level.id>=17&&level.id<30&&level.id%2) assert(layout.id.startsWith('picture-'),'Odd levels 17–29 are picture boards');
   const c=Math.floor(index/100);chapters[c]??={from:index+1,to:0,count:0,tiles:0,complexity:0};
   chapters[c].to=level.id;chapters[c].count++;chapters[c].tiles+=layout.tileCount;chapters[c].complexity+=layout.complexity;
   // Reproduction sample is deliberately spread throughout the entire Journey.

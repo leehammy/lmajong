@@ -5,6 +5,7 @@ import { fileURLToPath } from 'node:url';
 import { createHash } from 'node:crypto';
 import { proveGeometry, isFreeAmong } from '../src/engine.js';
 import { OPENING_BOARDS, openingPositions } from './opening-boards.mjs';
+import { PICTURE_BOARDS, picturePositions } from './picture-boards.mjs';
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const vendor = path.join(root, 'vendor/layout-sources');
 const out = path.join(root, 'data');
@@ -119,6 +120,7 @@ for(const c of [...candidates]) {
     n++;add(`${c.id}-little-${n}`,`Little ${c.name}${n>1?' '+roman[n]:''}`,crop,`${c.source} (centre crop)`,c.license,c.author);
   }
 }
+PICTURE_BOARDS.forEach(([name,rows],i)=>add(`picture-${String(i+1).padStart(2,'0')}`,name,picturePositions(rows),'L’s Majong picture boards (scripts/picture-boards.mjs)','GPL-3.0-only','L’s Majong contributors'));
 const seen=new Map(), layouts=[], rejected=[];
 for(const c of candidates) {
   let p=normalize(c.positions);

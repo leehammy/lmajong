@@ -10,6 +10,9 @@ L's Majong v1.0.0 is a modified combined work distributed under GPL-3.0-only. Th
 - **ScriptRaccoon/mahjong-solitaire**: Copyright (c) 2024 ScriptRaccoon. MIT. Turtle geometry audited/converted and deduplicated; source provenance retained in `alsoFrom`. Full notice: `ScriptRaccoon-MIT.txt`.
 - **Green Mahjong**, Daniel Beck and contributors: numerical layout arrays are GPLv3 software source. Full GPL version 3: `GPL-3.0.txt`. Its CC-BY-NC artwork is excluded from this release.
 
+- **Fluent Emoji**: Copyright (c) Microsoft Corporation. MIT. `assets/modern/*.webp` are renderings of selected icons, taken from the `@iconify-json/fluent-emoji` package, apart from `witch-hat.webp`, which is original to this project. Full notice: `FluentEmoji-MIT.txt`.
+- **Pattern tiles**: `assets/patterns/*.svg` are original to this project.
+
 - **Music**: “Otjánbird Pt. II” by Spheriá (2015), promoted by chosic.com, licensed CC BY-SA 3.0 (https://creativecommons.org/licenses/by-sa/3.0/). Shipped unmodified as `assets/music/otjanbird-pt-ii.mp3`; credited in Settings.
 - **Sound effects**: `assets/sounds/*.m4a` are trimmed AAC conversions of `mahjong_tile_1–4` and `shuffle_the_mahjong_tiles` from the Mahjong Sound Pack (2026-02-24) supplied by the requester for this project.
 

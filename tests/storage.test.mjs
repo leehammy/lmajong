@@ -112,3 +112,10 @@ test('daily puzzle slot is optional, validated and survives backup', () => {
     { ...save, daily: { ...save.daily, game: null } }
   ]) assert.equal(validateSave(bad), false);
 });
+test('tile set choices are validated and older saves without the marker still load',()=>{
+  const save=playable();
+  for(const faces of ['classic','numbered','pictures','patterns']){save.settings.faces=faces;assert.equal(validateSave(save),true);}
+  delete save.settings.facesChosen;assert.equal(validateSave(save),true);
+  save.settings.facesChosen='yes';assert.equal(validateSave(save),false);save.settings.facesChosen=true;
+  save.settings.faces='unknown';assert.equal(validateSave(save),false);
+});

@@ -3,9 +3,9 @@
   "validated": true,
   "levels": 5200,
   "uniqueDealsIncludingReflections": 5200,
-  "uniqueLayoutsIncludingReflections": 1264,
-  "layoutsUsed": 847,
-  "tilesReplayed": 667902,
+  "uniqueLayoutsIncludingReflections": 1296,
+  "layoutsUsed": 857,
+  "tilesReplayed": 668438,
   "tests": [
     "Every stored winning sequence replayed against original free/match rules",
     "Every stored winning sequence replayed through gameplay API",
@@ -20,14 +20,14 @@
     {
       "from": 1,
       "to": 100,
-      "meanTiles": 89.54,
-      "meanGeometryComplexity": 17.86
+      "meanTiles": 94.9,
+      "meanGeometryComplexity": 16.54
     },
     {
       "from": 101,
       "to": 200,
       "meanTiles": 135.56,
-      "meanGeometryComplexity": 20.21
+      "meanGeometryComplexity": 20.26
     },
     {
       "from": 201,
@@ -330,5 +330,5 @@
       "meanGeometryComplexity": 19.84
     }
   ],
-  "contentSha256": "0fb694e3baad0741f5350185056935199d590c09bdd3f693f7e86a50c371287b"
+  "contentSha256": "f48a4c3fa0527b14f047ddfb903231b68a48ba9d5434e7808ae2f2019ef065c3"
 }
